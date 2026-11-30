@@ -15,6 +15,11 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Ruka hadi maudhui makuu</a>
+  <style>
+    .skip-link { position: fixed; top: 0; left: 1rem; z-index: 99999; padding: .75rem 1rem; background: #fff; color: #123; transform: translateY(-150%); }
+    .skip-link:focus { transform: translateY(0); outline: 3px solid #123; }
+  </style>
 
   <nav class="nav" id="navbar" aria-label="Urambazaji mkuu">
     <div class="nav-inner container">
@@ -33,7 +38,7 @@
     </div>
   </nav>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
   <header class="hero" id="home">
     <div class="hero-bg"></div>
     <div class="hero-leaves" aria-hidden="true">
