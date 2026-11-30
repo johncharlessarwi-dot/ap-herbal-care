@@ -53,6 +53,14 @@ if (hamburger && navLinks) {
     }
   });
 
+  // Keyboard users can leave the menu without leaving the page scroll locked.
+  document.addEventListener('focusin', event => {
+    if (hamburger.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node && !hamburger.contains(event.target) && !navLinks.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+
   // Escape provides a predictable keyboard exit from the open menu.
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && hamburger.getAttribute('aria-expanded') === 'true') {
