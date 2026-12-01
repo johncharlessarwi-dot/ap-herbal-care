@@ -18,7 +18,7 @@ for (const [page, className] of decorativeIcons) {
     const elements = [...html.matchAll(new RegExp(`<(?:div|span)\\b(?=[^>]*class="[^"]*\\b${className}\\b[^"]*")[^>]*>`, 'g'))];
     assert.ok(elements.length > 0, `expected at least one .${className} element`);
     for (const [element] of elements) {
-      assert.match(element, /\\baria-hidden="true"/);
+      assert.match(element, /\baria-hidden="true"/);
     }
   });
 }
