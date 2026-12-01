@@ -21,7 +21,11 @@ test("CSP excludes inline scripts and disallows form submission to third parties
   assert.ok(policy);
   assert.match(policy, /script-src 'self'/);
   assert.match(policy, /form-action 'self'/);
-  const scriptSource = /(?:^|;)\\s*script-src\\s+([^;]+)/.exec(policy)?.[1] ?? "";
+  const scriptSource = policy.split(";").map((directive) => directive.trim()).find((directive) => directive.startsWith("script-src ")) ?? "";
+  assert.ok(policy.includes("default-src 'self'"));
+  assert.ok(policy.includes("style-src 'self' 'unsafe-inline' https://fonts.googleapis.com"));
+  assert.ok(policy.includes("font-src 'self' https://fonts.gstatic.com"));
+  assert.doesNotMatch(scriptSource, /unsafe-eval|unsafe-inline/);
   assert.match(policy, /default-src 'self'/);
   assert.match(policy, /style-src 'self' 'unsafe-inline' https:\\/\\/fonts\\.googleapis\\.com/);
   assert.match(policy, /font-src 'self' https:\\/\\/fonts\\.gstatic\\.com/);
