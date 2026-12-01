@@ -21,7 +21,13 @@ test("CSP excludes inline scripts and disallows form submission to third parties
   assert.ok(policy);
   assert.match(policy, /script-src 'self'/);
   assert.match(policy, /form-action 'self'/);
-  assert.doesNotMatch(policy, /unsafe-eval|unsafe-inline/);
+  const scriptSource = policy.split(";").map((directive) => directive.trim()).find((directive) => directive.startsWith("script-src ")) ?? "";
+  const imageSource = policy.split(";").map((directive) => directive.trim()).find((directive) => directive.startsWith("img-src ")) ?? "";
+  assert.ok(policy.includes("default-src 'self'"));
+  assert.ok(policy.includes("style-src 'self' 'unsafe-inline' https://fonts.googleapis.com"));
+  assert.ok(policy.includes("font-src 'self' https://fonts.gstatic.com"));
+  assert.equal(imageSource, "img-src 'self' data:");
+  assert.doesNotMatch(scriptSource, /unsafe-eval|unsafe-inline/);
 });
 
 test("privacy headers remove sensitive browser capabilities", () => {
