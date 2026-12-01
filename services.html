@@ -12,14 +12,15 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="subpage">
+  <a href="#main-content" class="skip-link">Ruka hadi maudhui makuu</a>
 
   <!-- NAV -->
-  <nav class="nav" id="navbar">
+  <nav class="nav" id="navbar" aria-label="Urambazaji mkuu">
     <div class="nav-inner container">
       <a href="index.html" class="nav-logo" aria-label="A.P. Herbal Care Home">
         <img src="./images/logo  ap herbal care.jpeg" alt="A.P. Herbal Care Logo" class="logo-image" />
       </a>
-      <button type="button" class="hamburger" id="hamburger" aria-label="Menu">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Fungua menyu" aria-controls="navLinks" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
@@ -30,6 +31,8 @@
       </ul>
     </div>
   </nav>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- INNER HERO -->
   <header class="inner-hero">
@@ -84,6 +87,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
