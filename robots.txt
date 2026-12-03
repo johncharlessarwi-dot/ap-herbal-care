@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johncharlessarwi-dot-ap-herbal-care.vercel.app/sitemap.xml
