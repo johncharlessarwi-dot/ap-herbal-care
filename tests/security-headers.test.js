@@ -35,3 +35,9 @@ test("privacy headers remove sensitive browser capabilities", () => {
   assert.match(config, /^\s*Referrer-Policy\s*=\s*"strict-origin-when-cross-origin"/m);
   assert.match(config, /^\s*Strict-Transport-Security\s*=\s*"max-age=\d+"/m);
 });
+
+test('CSP prevents all framing and upgrades insecure subresources', () => {
+  const policy = /^\s*Content-Security-Policy\s*=\s*"([^"]+)"/m.exec(config)?.[1] ?? '';
+  assert.match(policy, /(?:^|; )frame-src 'none'(?:;|$)/);
+  assert.match(policy, /(?:^|; )upgrade-insecure-requests(?:;|$)/);
+});
