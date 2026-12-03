@@ -33,3 +33,17 @@ test('robots file allows public crawling and advertises the sitemap', () => {
   assert.ok(robots.includes('Allow: /'));
   assert.match(robots, new RegExp('Sitemap: ' + origin + '/sitemap\\.xml'));
 });
+
+test('every public page exposes Open Graph and Twitter sharing metadata', () => {
+  for (const pageName of pages) {
+    const html = fs.readFileSync(path.join(root, pageName), 'utf8');
+    const canonicalPath = pageName === 'index.html' ? '/' : '/' + pageName;
+    const expectedUrl = origin + canonicalPath;
+    assert.ok(html.includes('<meta property="og:url" content="' + expectedUrl + '" />'));
+    assert.match(html, /<meta property="og:title" content="[^"]+" \/>/);
+    assert.match(html, /<meta property="og:description" content="[^"]+" \/>/);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary" />'));
+    assert.match(html, /<meta name="twitter:title" content="[^"]+" \/>/);
+    assert.match(html, /<meta name="twitter:description" content="[^"]+" \/>/);
+  }
+});
