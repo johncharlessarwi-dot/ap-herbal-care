@@ -30,6 +30,6 @@ test('XML sitemap lists every public page exactly once', () => {
 test('robots file allows public crawling and advertises the sitemap', () => {
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
   assert.match(robots, /User-agent: \*/);
-  assert.match(robots, /Allow: \/);
+  assert.ok(robots.includes('Allow: /'));
   assert.match(robots, new RegExp('Sitemap: ' + origin + '/sitemap\\.xml'));
 });
