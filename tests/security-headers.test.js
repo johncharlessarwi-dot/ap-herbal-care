@@ -35,3 +35,10 @@ test("privacy headers remove sensitive browser capabilities", () => {
   assert.match(config, /^\s*Referrer-Policy\s*=\s*"strict-origin-when-cross-origin"/m);
   assert.match(config, /^\s*Strict-Transport-Security\s*=\s*"max-age=\d+"/m);
 });
+
+test('CSP prevents all framing and upgrades insecure subresources', () => {
+  const config = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
+  const policy = config.match(/Content-Security-Policy = "([^"]+)"/)?.[1] || '';
+  assert.match(policy, /(?:^|; )frame-src 'none'(?:;|$)/);
+  assert.match(policy, /(?:^|; )upgrade-insecure-requests(?:;|$)/);
+});
