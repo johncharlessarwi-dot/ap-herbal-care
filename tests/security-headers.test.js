@@ -37,8 +37,7 @@ test("privacy headers remove sensitive browser capabilities", () => {
 });
 
 test('CSP prevents all framing and upgrades insecure subresources', () => {
-  const config = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
-  const policy = config.match(/Content-Security-Policy = "([^"]+)"/)?.[1] || '';
+  const policy = /^\\s*Content-Security-Policy\\s*=\\s*"([^"]+)"/m.exec(config)?.[1] ?? '';
   assert.match(policy, /(?:^|; )frame-src 'none'(?:;|$)/);
   assert.match(policy, /(?:^|; )upgrade-insecure-requests(?:;|$)/);
 });
