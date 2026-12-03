@@ -12,7 +12,7 @@ function createNavigationHarness() {
   const attributes = new Map();
   const menuClasses = new Set();
   let focused = '';
-  const firstLink = { focus: () => { focused = 'first-link'; } };
+  const firstLink = { focus: () => { focused = 'first-link'; }, addEventListener() {} };
   const hamburger = {
     setAttribute: (key, value) => attributes.set(key, value),
     getAttribute: key => attributes.get(key),
