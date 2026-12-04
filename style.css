@@ -807,3 +807,18 @@ h3 { font-size: 1.2rem; }
   outline: 3px solid #123;
   outline-offset: 2px;
 }
+
+/* Responsive and accessible interaction polish */
+:where(a,button,input,select,textarea):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn { min-height: 48px; justify-content: center; }
+input, select, textarea { max-width: 100%; }
+@media (max-width: 640px) {
+  .container { padding-inline: 18px; }
+  .section { padding: 64px 0; }
+  .btn { width: 100%; }
+  .section-header { margin-bottom: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
