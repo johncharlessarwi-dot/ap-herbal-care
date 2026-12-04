@@ -822,3 +822,6 @@ input, select, textarea { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* form polish: form clarity and disabled-state feedback */
+:where(input,select,textarea){min-height:48px;border-radius:var(--radius-sm)} :where(input,select,textarea)::placeholder{color:var(--text-light);opacity:.8} :where(button:disabled){opacity:.55;cursor:not-allowed}
