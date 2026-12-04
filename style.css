@@ -825,3 +825,6 @@ input, select, textarea { max-width: 100%; }
 
 /* form polish: form clarity and disabled-state feedback */
 :where(input,select,textarea){min-height:48px;border-radius:var(--radius-sm)} :where(input,select,textarea)::placeholder{color:var(--text-light);opacity:.8} :where(button:disabled){opacity:.55;cursor:not-allowed}
+
+/* Typography rhythm and content wrapping */
+:where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty} .container{min-width:0}
