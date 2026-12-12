@@ -10,6 +10,8 @@
 
 # A.P Herbal Care – Static Website
 
+[![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+
 **Client:** A.P Herbal Care, Moshi, Tanzania  
 **Tagline:** Afya Asilia, Maisha Bora  
 **Contact:** 0620 354 744 | augustinojacob4@gmail.com
