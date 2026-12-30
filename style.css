@@ -828,3 +828,7 @@ input, select, textarea { max-width: 100%; }
 
 /* Typography rhythm and content wrapping */
 :where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty} .container{min-width:0}
+
+
+/* Christmas campaign: subtle Santa overlay on product tiles; original design remains unchanged. */
+.product-card{position:relative;isolation:isolate}.product-card::after{content:"🎅";position:absolute;top:7px;right:8px;z-index:5;font-size:19px;line-height:1;filter:drop-shadow(0 1px 2px #0008);pointer-events:none}
