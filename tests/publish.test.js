@@ -18,7 +18,14 @@ test('publish output contains only the public pages, resources, and linked image
   const output = path.join(tempDirectory(t), 'dist');
   buildSite(root, output);
 
-  assert.deepEqual(fs.readdirSync(output).sort(), [...pages, 'images', 'main.js', 'style.css'].sort());
+  assert.deepEqual(fs.readdirSync(output).sort(), [...pages, 'christmas-theme', 'images', 'main.js', 'style.css'].sort());
+  assert.deepEqual(fs.readdirSync(path.join(output, 'christmas-theme')).sort(), ['christmas-theme.css', 'christmas-theme.js']);
+  for (const asset of ['christmas-theme.css', 'christmas-theme.js']) {
+    assert.equal(
+      fs.readFileSync(path.join(output, 'christmas-theme', asset), 'utf8'),
+      fs.readFileSync(path.join(root, 'christmas-theme', asset), 'utf8'),
+    );
+  }
   const images = new Set();
   for (const page of pages) {
     const html = fs.readFileSync(path.join(output, page), 'utf8');
