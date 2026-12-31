@@ -9,6 +9,8 @@ const publicFiles = [
   'contact.html',
   '404.html',
   'style.css',
+  'christmas-theme/christmas-theme.js',
+  'christmas-theme/christmas-theme.css',
   'main.js',
   'images/logo  ap herbal care.jpeg',
   'images/WhatsApp Image 2026-06-05 at 16.30.05.jpeg',
@@ -31,6 +33,7 @@ function buildSite(sourceDirectory, publishDirectory) {
   // Refuse an existing destination so stale or unlisted files cannot be deployed.
   fs.mkdirSync(publishDirectory);
   fs.mkdirSync(path.join(publishDirectory, 'images'));
+  fs.mkdirSync(path.join(publishDirectory, 'christmas-theme'));
   for (const { file, source } of sources) {
     fs.copyFileSync(source, path.join(publishDirectory, file), fs.constants.COPYFILE_EXCL);
   }
